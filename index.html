@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Happy Ho Ho Hoes</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="decorations" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <!-- CHRISTMAS HEADER -->
+
+    <header class="banner">
+
+      <img id="headerGraphic"
+           class="header-graphic"
+           alt=""
+           hidden>
+
+      <div id="headerIcons" class="decorations">
+        🎀 🎄 🐰
+      </div>
+
+      <h1 id="siteTitle">Happy Ho Ho Hoes</h1>
+
+      <p id="siteSubtitle" class="subtitle">
+        A little from everyone, a gift for everyone!
+      </p>
+
+      <div class="decorations">
+        ✨ 🍓 ❄️
+      </div>
+
+    </header>
+
+    <!-- LOADING SCREEN -->
+
+    <section id="loading" class="message" role="status">
+      🎁 Unwrapping your dashboard...
+    </section>
+
+    <!-- ERROR MESSAGE -->
+
+    <section id="errorPanel" class="message error" hidden>
+      <h2>Oh no! ♡</h2>
+      <p id="errorMessage"></p>
+      <button id="retryButton" class="button">
+        Try again
+      </button>
+    </section>
+
+    <!-- PERSONAL DASHBOARD -->
+
+    <main id="dashboard" hidden>
+
+      <section class="progress-panel">
+
+        <h2 id="welcome"></h2>
+
+        <p>Let's spread some Christmas cheer!</p>
+
+        <div class="progress-track"
+             role="progressbar"
+             aria-label="Personal contribution progress"
+             aria-valuemin="0"
+             aria-valuemax="100"
+             aria-valuenow="0"
+             id="personalProgress">
+
+          <div id="progressFill"
+               class="progress-fill">
+          </div>
+
+          <img id="progressCharacter"
+               class="progress-character"
+               alt=""
+               hidden>
+
+        </div>
+
+        <div class="stats">
+
+          <span id="progressText">
+            0 of 6 gifts completed
+          </span>
+
+          <span id="spendingText">
+            $0.00 / $50.00
+          </span>
+
+        </div>
+
+        <div id="celebration" hidden>
+          🎀 Yay! All your contributions are complete! 🎀
+        </div>
+
+      </section>
+
+      <!-- GIFT LISTINGS -->
+
+      <section class="gifts-section">
+
+        <h2>🎁 Everyone's Christmas Wishes</h2>
+
+        <p class="instructions">
+          Contribute through Throne, then mark each
+          gift as completed when you're done!
+        </p>
+
+        <div class="filter-bar">
+
+          <button class="filter-button active"
+                  data-filter="all">
+            All gifts
+          </button>
+
+          <button class="filter-button"
+                  data-filter="pending">
+            To contribute
+          </button>
+
+          <button class="filter-button"
+                  data-filter="completed">
+            Completed
+          </button>
+
+        </div>
+
+        <div id="giftGrid" class="gift-grid"></div>
+
+      </section>
+
+      <p class="disclaimer">
+        Contribution progress is self-reported.
+        Payments and gift fulfillment are handled
+        separately through Throne.
+      </p>
+
+    </main>
+
+    <!-- CHRISTMAS FOOTER -->
+
+    <footer class="footer">
+
+      <img id="footerGraphic"
+           class="footer-graphic"
+           alt=""
+           hidden>
+
+      <p>
+        Made with love, Christmas magic
+        & a little sparkle.
+      </p>
+
+      <p>🎀 Merry Christmas, Ho Ho Hoes! 🎀</p>
+
+    </footer>
+
+  </div>
+
+  <!-- NOTIFICATIONS -->
+
+  <div id="toast"
+       class="toast"
+       role="status"
+       aria-live="polite"
+       hidden>
+  </div>
+
+  <!-- DATABASE AND WEBSITE SCRIPTS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
