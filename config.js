@@ -1,0 +1,105 @@
+
+// ========================================
+// HAPPY HO HO HOES
+// WEBSITE CONFIGURATION
+// ========================================
+
+const CONFIG = {
+
+  // ======================================
+  // SUPABASE CONNECTION
+  // ======================================
+
+  supabaseUrl: 'https://rlvttvgolmxjmrofcdek.supabase.co',
+
+  supabaseKey: 'sb_publishable_qZ2hkzJcEE8Z3vwGBJS2DA_RFQQlMA2',
+
+  // ======================================
+  // GIFT EXCHANGE SETTINGS
+  // ======================================
+
+  participantCount: 7,
+  giftLimit: 50,
+  currency: 'USD',
+
+  // ======================================
+  // WEBSITE TEXT
+  // ======================================
+
+  title: 'Happy Ho Ho Hoes',
+
+  subtitle: 'A little from everyone, a gift for everyone!',
+
+  headerIcons: '🎀 🎄 🐰',
+
+  // ======================================
+  // CUSTOM GRAPHICS
+  // Leave blank to use default graphics.
+  // ======================================
+
+  graphics: {
+
+    // Main header illustration or logo
+    header: '',
+
+    // Repeating website background
+    background: '',
+
+    // Background image size
+    backgroundSize: '300px',
+
+    // Background inside the header banner
+    bannerBackground: '',
+
+    // Default image for gifts without photos
+    giftPlaceholder: '',
+
+    // Character that moves along progress bar
+    progressCharacter: '',
+
+    // Icon inside the Throne contribution button
+    contributeIcon: '',
+
+    // Icon inside the completed button
+    completedIcon: '',
+
+    // Icon inside the incomplete button
+    pendingIcon: '',
+
+    // Illustration at the bottom of the website
+    footer: '',
+
+    // Floating decorative graphics
+    floating: []
+
+  },
+
+  // ======================================
+  // CUSTOM COLOR PALETTE
+  // Leave blank to use style.css defaults.
+  // ======================================
+
+  colors: {
+    pink: '',
+    lightPink: '',
+    darkPink: '',
+    mint: '',
+    darkMint: '',
+    cream: '',
+    text: '',
+    muted: '',
+    border: ''
+  },
+
+  // ======================================
+  // DEFAULT SYMBOLS
+  // ======================================
+
+  symbols: {
+    gift: '🎁',
+    contribute: '🎀',
+    completed: '✓',
+    pending: '♡'
+  }
+
+};
