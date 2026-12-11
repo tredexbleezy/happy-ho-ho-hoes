@@ -40,7 +40,7 @@ const CONFIG = {
   graphics: {
 
     // Main header illustration or logo
-    header: '',
+    header: 'assets/snoopsnow.gif',
 
     // Repeating website background
     background: 'assets/sanriobackgroundpattern.jpg',
