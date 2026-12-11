@@ -46,7 +46,7 @@ const CONFIG = {
     background: 'assets/sanriobackgroundpattern.jpg',
 
     // Background image size
-    backgroundSize: '300px',
+    backgroundSize: '899px',
 
     // Background inside the header banner
     bannerBackground: '',
