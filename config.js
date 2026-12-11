@@ -43,7 +43,7 @@ const CONFIG = {
     header: '',
 
     // Repeating website background
-    background: '',
+    background: 'assets/sanriobackgroundpattern.jpg',
 
     // Background image size
     backgroundSize: '300px',
