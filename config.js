@@ -49,7 +49,7 @@ const CONFIG = {
     backgroundSize: '899px',
 
     // Background inside the header banner
-    bannerBackground: 'assets/snoopsnow.gif',
+    bannerBackground: 'assets/snoopysnow.gif',
 
     // Default image for gifts without photos
     giftPlaceholder: '',
