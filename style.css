@@ -49,9 +49,13 @@ body {
 .container {
   position: relative;
   max-width: 1100px;
+  min-height: 100vh;
   margin: auto;
   padding: 28px 18px;
   z-index: 1;
+
+  background-color: #fffaf5;
+  box-shadow: 0 0 30px #78566a20;
 }
 
 h1, h2, h3 {
