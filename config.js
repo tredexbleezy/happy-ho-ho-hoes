@@ -40,7 +40,7 @@ const CONFIG = {
   graphics: {
 
     // Main header illustration or logo
-    header: 'assets/snoopsnow.gif',
+    header: '',
 
     // Repeating website background
     background: 'assets/sanriobackgroundpattern.jpg',
@@ -49,7 +49,7 @@ const CONFIG = {
     backgroundSize: '899px',
 
     // Background inside the header banner
-    bannerBackground: '',
+    bannerBackground: 'assets/snoopsnow.gif',
 
     // Default image for gifts without photos
     giftPlaceholder: '',
