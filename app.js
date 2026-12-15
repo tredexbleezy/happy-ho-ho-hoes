@@ -727,3 +727,130 @@ function initialize() {
 }
 
 initialize();
+
+// ========================================
+// PERSONALIZED CONTRIBUTION CELEBRATION
+// ========================================
+
+function celebrateContribution(id, name) {
+
+  const button = document.querySelector(
+    `[data-gift-id="${id}"]`
+  );
+
+  if (!button) return;
+
+  const rect = button.getBoundingClientRect();
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  // Remove any previous thank-you messages.
+
+  document.querySelectorAll('.contribution-thanks')
+    .forEach(message => message.remove());
+
+  // PASTEL CONFETTI
+
+  const symbols = [
+    '♡', '✦', '🎀', '❄', '♥', '✨'
+  ];
+
+  const colors = [
+    '#efa8c9',
+    '#83c6a0',
+    '#c65c88',
+    '#e8bf70'
+  ];
+
+  if (!reducedMotion) {
+
+    for (let i = 0; i < 26; i++) {
+
+      const particle = document.createElement('span');
+
+      particle.className = 'contribution-particle';
+      particle.setAttribute('aria-hidden', 'true');
+
+      particle.textContent =
+        symbols[i % symbols.length];
+
+      particle.style.color =
+        colors[i % colors.length];
+
+      particle.style.left =
+        rect.left + rect.width / 2 + 'px';
+
+      particle.style.top =
+        rect.top + rect.height / 2 + 'px';
+
+      const angle = Math.PI * 2 * i / 26;
+      const distance = 45 + Math.random() * 100;
+
+      particle.style.setProperty(
+        '--x',
+        Math.cos(angle) * distance + 'px'
+      );
+
+      particle.style.setProperty(
+        '--y',
+        Math.sin(angle) * distance - 30 + 'px'
+      );
+
+      particle.style.setProperty(
+        '--r',
+        Math.random() * 240 - 120 + 'deg'
+      );
+
+      document.body.appendChild(particle);
+
+      setTimeout(() => particle.remove(), 1300);
+    }
+  }
+
+  // PERSONALIZED THANK YOU MESSAGE
+
+  const message = document.createElement('div');
+
+  message.className = 'contribution-thanks';
+  message.setAttribute('role', 'status');
+
+  message.textContent = '🎀 Thank you! 🎀';
+
+  const subtitle = document.createElement('div');
+
+  subtitle.className = 'contribution-thanks-message';
+
+  subtitle.textContent =
+    `Thanks for helping with ${name}'s gift! ♡`;
+
+  message.appendChild(subtitle);
+
+  const halfWidth = Math.min(
+    140,
+    (window.innerWidth - 32) / 2
+  );
+
+  const center = Math.max(
+    halfWidth + 16,
+    Math.min(
+      window.innerWidth - halfWidth - 16,
+      rect.left + rect.width / 2
+    )
+  );
+
+  message.style.left = center + 'px';
+
+  message.style.bottom = Math.max(
+    16,
+    Math.min(
+      window.innerHeight - 120,
+      window.innerHeight - rect.top + 12
+    )
+  ) + 'px';
+
+  document.body.appendChild(message);
+
+  setTimeout(() => message.remove(), 3100);
+}
