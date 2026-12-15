@@ -631,7 +631,9 @@ async function toggleGift(id) {
     if (error) throw error;
 
     gift.completed = nextStatus;
-
+if (nextStatus) {
+  celebrateContribution(id, gift.name);
+}
     // Retrieve fresh group progress.
 
     const result = await db.rpc(
@@ -643,11 +645,9 @@ async function toggleGift(id) {
       dashboard = result.data;
     }
 
-    showToast(
-      nextStatus
-        ? '🎀 Contribution saved!'
-        : 'Contribution unchecked.'
-    );
+if (!nextStatus) {
+  showToast('Contribution unchecked.');
+}
 
   } catch (error) {
 
