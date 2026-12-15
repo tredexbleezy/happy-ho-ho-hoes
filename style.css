@@ -605,3 +605,84 @@ body > .container {
   margin: 0 auto;
   box-shadow: 0 0 30px #78566a20;
 }
+
+/* =================================
+   CONTRIBUTION CELEBRATION
+   ================================= */
+
+.contribution-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 20px;
+  font-weight: bold;
+  animation: contributionBurst 1.2s ease-out forwards;
+}
+
+@keyframes contributionBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--r))
+      scale(0.65);
+    opacity: 0;
+  }
+}
+
+/* PERSONALIZED THANK YOU MESSAGE */
+
+.contribution-thanks {
+  position: fixed;
+  transform: translateX(-50%);
+  width: 280px;
+  max-width: calc(100vw - 32px);
+  background: #fffaf5;
+  border: 2px solid #efa8c9;
+  border-radius: 20px;
+  padding: 14px 12px;
+  box-shadow: 0 5px 20px #c65c8830;
+  color: #a74e76;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 10000;
+  animation: contributionThanks 3s ease forwards;
+}
+
+.contribution-thanks-message {
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+@keyframes contributionThanks {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 15px) scale(0.85);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.03);
+  }
+
+  20%, 78% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -35px);
+  }
+}
