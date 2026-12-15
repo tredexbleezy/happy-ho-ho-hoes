@@ -18,7 +18,7 @@ const CONFIG = {
   // GIFT EXCHANGE SETTINGS
   // ======================================
 
-  participantCount: 7,
+  participantCount: 6,
   giftLimit: 50,
   currency: 'USD',
 
