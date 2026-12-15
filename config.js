@@ -55,7 +55,7 @@ const CONFIG = {
     giftPlaceholder: '',
 
     // Character that moves along progress bar
-    progressCharacter: '',
+    progressCharacter: 'assets/ghostface.png',
 
     // Icon inside the Throne contribution button
     contributeIcon: '',
