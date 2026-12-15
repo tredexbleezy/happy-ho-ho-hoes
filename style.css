@@ -165,10 +165,10 @@ a:focus-visible {
   position: absolute;
   top: 50%;
   left: 0%;
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
-  transform: translate(-50%, -65%);
+  transform: translate(-50%, -50%);
   transition: left 0.5s ease;
   pointer-events: none;
   z-index: 2;
