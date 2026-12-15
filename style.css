@@ -168,11 +168,11 @@ a:focus-visible {
   width: 80px;
   height: 80px;
   object-fit: contain;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -65%);
   transition: left 0.5s ease;
   pointer-events: none;
+  z-index: 2;
 }
-
 .stats {
   display: flex;
   justify-content: space-between;
