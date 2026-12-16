@@ -296,7 +296,9 @@ async function loadDashboard() {
 
     el('loading').hidden = true;
     el('dashboard').hidden = false;
-
+if (allContributionsCompleted()) {
+  showFinalCelebration();
+}
   } catch (error) {
 
     console.error(error.message);
@@ -657,10 +659,25 @@ if (!nextStatus) {
       'Could not save. Please try again!'
     );
 
-  } finally {
+ } finally {
 
-    saving = false;
-    renderDashboard();
+  saving = false;
+  renderDashboard();
+
+  if (
+    nextStatus &&
+    gift.completed === true &&
+    allContributionsCompleted()
+  ) {
+
+    setTimeout(() => {
+
+      if (allContributionsCompleted()) {
+        showFinalCelebration();
+      }
+
+    }, 3100);
+
   }
 }
 
@@ -853,4 +870,307 @@ function celebrateContribution(id, name) {
   document.body.appendChild(message);
 
   setTimeout(() => message.remove(), 3100);
+}
+
+// ========================================
+// INDIVIDUAL GRAND FINALE
+// ========================================
+
+function allContributionsCompleted() {
+
+  if (!dashboard || !dashboard.gifts) {
+    return false;
+  }
+
+  const others = dashboard.gifts.filter(
+    gift => !gift.isOwn
+  );
+
+  return others.length > 0 &&
+    others.every(gift => gift.completed);
+}
+
+function showFinalCelebration() {
+
+  const settings = CONFIG.finalCelebration;
+
+  if (!settings || !settings.enabled) return;
+
+  if (!allContributionsCompleted()) return;
+
+  if (document.getElementById('finaleOverlay')) {
+    return;
+  }
+
+  const total = dashboard.gifts.filter(
+    gift => !gift.isOwn
+  ).length;
+
+  const previousFocus = document.activeElement;
+  const previousOverflow = document.body.style.overflow;
+
+  // CREATE CELEBRATION SCREEN
+
+  const overlay = document.createElement('div');
+
+  overlay.id = 'finaleOverlay';
+  overlay.className = 'finale-overlay';
+
+  const graphic = safeImage(settings.graphic);
+
+  overlay.innerHTML = `
+
+    <div class="finale-snow"
+         aria-hidden="true"></div>
+
+    <section class="finale-panel"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="finaleTitle">
+
+      <div class="finale-hero">
+
+        ${graphic
+          ? `<img src="${escapeHTML(graphic)}"
+                  alt="Christmas celebration"
+                  referrerpolicy="no-referrer">`
+          : escapeHTML(settings.fallbackGraphic)
+        }
+
+      </div>
+
+      <div class="finale-heading">
+        ${escapeHTML(settings.heading)}
+      </div>
+
+      <h2 class="finale-title" id="finaleTitle">
+        ${escapeHTML(settings.title)}
+      </h2>
+
+      <p class="finale-message">
+        ${escapeHTML(settings.message)}
+      </p>
+
+      <div class="finale-complete">
+        ✓ ${total}/${total} contributions complete!
+      </div>
+
+      <button class="finale-close">
+        ${escapeHTML(settings.buttonText)}
+      </button>
+
+      <button class="finale-music" hidden>
+        ♫ Play Christmas music
+      </button>
+
+    </section>
+
+  `;
+
+  document.body.appendChild(overlay);
+  document.body.style.overflow = 'hidden';
+
+  // FALLBACK IF CUSTOM GRAPHIC FAILS
+
+  const heroImage = overlay.querySelector(
+    '.finale-hero img'
+  );
+
+  if (heroImage) {
+    heroImage.onerror = () => {
+      overlay.querySelector('.finale-hero')
+        .textContent = settings.fallbackGraphic;
+    };
+  }
+
+  // CREATE HEAVY SNOWFALL
+
+  const snow = overlay.querySelector('.finale-snow');
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  if (!reducedMotion) {
+
+    for (
+      let i = 0;
+      i < settings.snowflakeCount;
+      i++
+    ) {
+
+      const flake = document.createElement('span');
+
+      flake.className = 'finale-snowflake';
+
+      flake.textContent =
+        settings.snowflakeSymbols[
+          i % settings.snowflakeSymbols.length
+        ];
+
+      flake.style.color =
+        settings.snowflakeColors[
+          i % settings.snowflakeColors.length
+        ];
+
+      flake.style.left =
+        Math.random() * 100 + '%';
+
+      flake.style.fontSize =
+        8 + Math.random() * 25 + 'px';
+
+      flake.style.opacity =
+        0.35 + Math.random() * 0.65;
+
+      flake.style.animationDuration =
+        2.5 + Math.random() * 5 + 's';
+
+      flake.style.animationDelay =
+        -Math.random() * 8 + 's';
+
+      flake.style.setProperty(
+        '--drift',
+        Math.random() * 150 - 75 + 'px'
+      );
+
+      snow.appendChild(flake);
+    }
+  }
+
+  // CHRISTMAS MUSIC
+
+  let audio = null;
+
+  const musicButton = overlay.querySelector(
+    '.finale-music'
+  );
+
+  const musicURL = safeImage(settings.music);
+
+  if (musicURL) {
+
+    audio = new Audio(musicURL);
+
+    audio.volume = Math.max(
+      0,
+      Math.min(1, Number(settings.volume) || 0)
+    );
+
+    audio.loop = settings.loopMusic === true;
+
+    musicButton.hidden = false;
+
+    audio.addEventListener('play', () => {
+      musicButton.textContent = '♫ Pause music';
+    });
+
+    audio.addEventListener('pause', () => {
+      musicButton.textContent = '♫ Play Christmas music';
+    });
+
+    audio.addEventListener('ended', () => {
+      musicButton.textContent = '♫ Replay music';
+    });
+
+    audio.addEventListener('error', () => {
+      musicButton.textContent = 'Music unavailable';
+      musicButton.disabled = true;
+    });
+
+    musicButton.addEventListener('click', () => {
+
+      if (audio.paused) {
+
+        audio.play().catch(() => {
+          musicButton.textContent =
+            '♫ Tap to play music';
+        });
+
+      } else {
+
+        audio.pause();
+
+      }
+    });
+
+    // Attempt autoplay.
+    // If blocked, the manual button remains.
+
+    audio.play().catch(() => {
+      musicButton.textContent =
+        '♫ Tap to play Christmas music';
+    });
+  }
+
+  // DISMISS CELEBRATION
+
+  const closeButton = overlay.querySelector(
+    '.finale-close'
+  );
+
+  function closeFinale() {
+
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+    overlay.remove();
+
+    document.body.style.overflow =
+      previousOverflow;
+
+    document.removeEventListener(
+      'keydown',
+      handleKey
+    );
+
+    if (previousFocus &&
+        previousFocus.isConnected) {
+      previousFocus.focus();
+    }
+  }
+
+  function handleKey(event) {
+
+    if (event.key === 'Escape') {
+      closeFinale();
+    }
+
+    if (event.key === 'Tab') {
+
+      const buttons = [
+        ...overlay.querySelectorAll('button')
+      ].filter(button =>
+        !button.hidden && !button.disabled
+      );
+
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+
+      if (event.shiftKey &&
+          document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === last
+      ) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  closeButton.addEventListener(
+    'click',
+    closeFinale
+  );
+
+  document.addEventListener(
+    'keydown',
+    handleKey
+  );
+
+  closeButton.focus();
 }
