@@ -659,28 +659,28 @@ if (!nextStatus) {
       'Could not save. Please try again!'
     );
 
- } finally {
+   } finally {
 
-  saving = false;
-  renderDashboard();
+    saving = false;
+    renderDashboard();
 
-  if (
-    nextStatus &&
-    gift.completed === true &&
-    allContributionsCompleted()
-  ) {
+    if (
+      nextStatus &&
+      gift.completed === true &&
+      allContributionsCompleted()
+    ) {
 
-    setTimeout(() => {
+      setTimeout(() => {
 
-      if (allContributionsCompleted()) {
-        showFinalCelebration();
-      }
+        if (allContributionsCompleted()) {
+          showFinalCelebration();
+        }
 
-    }, 3100);
+      }, 3100);
 
+    }
   }
 }
-
 // ========================================
 // WEBSITE INITIALIZATION
 // ========================================
