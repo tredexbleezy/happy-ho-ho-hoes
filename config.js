@@ -91,6 +91,51 @@ const CONFIG = {
     border: ''
   },
 
+// ======================================
+// GRAND FINALE CELEBRATION
+// ======================================
+
+finalCelebration: {
+
+  enabled: true,
+
+  // Custom PNG or GIF
+  graphic: '',
+
+  // Default graphic
+  fallbackGraphic: '🎅🎀🎁',
+
+  // Christmas music
+  music: '',
+
+  volume: 0.4,
+
+  loopMusic: false,
+
+  // Snowfall settings
+  snowflakeCount: 150,
+
+  snowflakeSymbols: ['❄', '❅', '❆'],
+
+  snowflakeColors: [
+    '#ffffff',
+    '#e0f2ff',
+    '#fce0eb',
+    '#d5eee2'
+  ],
+
+  // Celebration messages
+
+  heading: '✦ ACHIEVEMENT UNLOCKED ✦',
+
+  title: "You're officially a Happy Ho!",
+
+  message: "Five gifts, five smiles, and a whole lot of Christmas magic. Thank you for spreading the love!",
+
+  buttonText: 'Merry Christmas! ♡'
+
+},
+
   // ======================================
   // DEFAULT SYMBOLS
   // ======================================
