@@ -100,7 +100,7 @@ finalCelebration: {
   enabled: true,
 
   // Custom PNG or GIF
-  graphic: '',
+  graphic: 'assets/Gen.png',
 
   // Default graphic
   fallbackGraphic: '🎅🎀🎁',
@@ -130,7 +130,7 @@ finalCelebration: {
 
   title: "You're officially a Happy Ho!",
 
-  message: "Five gifts, five smiles, and a whole lot of Christmas magic. Thank you for spreading the love!",
+  message: "Appreciate you for making this a folly jolly Christmas for your fellow jellos!",
 
   buttonText: 'Merry Christmas! ♡'
 
