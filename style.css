@@ -686,3 +686,214 @@ body > .container {
     transform: translate(-50%, -35px);
   }
 }
+
+/* =================================
+   GRAND FINALE CELEBRATION
+   ================================= */
+
+.finale-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+    ellipse at center,
+    #875b80,
+    #263c4d
+  );
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.finale-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffaf5;
+  border: 4px solid #f8c8dc;
+  border-radius: 36px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow:
+    0 0 45px #ffc9e688,
+    0 15px 60px #0005;
+  animation: finalePop 0.7s
+    cubic-bezier(.2, 1.45, .5, 1);
+}
+
+.finale-hero {
+  font-size: 85px;
+  line-height: 1.3;
+  margin-bottom: 15px;
+  animation: finaleBounce 1.5s
+    ease-in-out infinite;
+}
+
+.finale-hero img {
+  display: block;
+  width: min(100%, 340px);
+  max-height: 280px;
+  object-fit: contain;
+  margin: auto;
+}
+
+.finale-heading {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: #477b60;
+  margin: 15px 0;
+}
+
+.finale-title {
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.15;
+  font-weight: 900;
+  color: #c65c88;
+  margin: 12px 0;
+}
+
+.finale-message {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #78566a;
+  margin: 18px 0;
+}
+
+.finale-complete {
+  background: #d5eee2;
+  color: #477b60;
+  border-radius: 20px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 900;
+  margin: 20px 0;
+}
+
+.finale-close {
+  background: #f7c3d9;
+  color: #8d4264;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.finale-close:hover {
+  transform: scale(1.05);
+}
+
+.finale-music {
+  display: block;
+  margin: 14px auto 0;
+  background: transparent;
+  color: #967889;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* HEAVY CHRISTMAS SNOWFALL */
+
+.finale-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.finale-snowflake {
+  position: absolute;
+  top: -60px;
+  pointer-events: none;
+  text-shadow: 0 0 7px #ffffff77;
+  animation: finaleSnowfall linear infinite;
+  will-change: transform;
+}
+
+/* ANIMATIONS */
+
+@keyframes finaleSnowfall {
+  from {
+    transform:
+      translate(0, -30px)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(var(--drift), calc(100vh + 120px))
+      rotate(360deg);
+  }
+}
+
+@keyframes finalePop {
+  from {
+    opacity: 0;
+    transform: scale(0.25) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes finaleBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .finale-panel {
+    padding: 24px 18px;
+    border-radius: 28px;
+  }
+
+  .finale-hero {
+    font-size: 65px;
+  }
+
+  .finale-hero img {
+    max-height: 220px;
+  }
+
+  .finale-message {
+    font-size: 14px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .finale-snow {
+    display: none;
+  }
+
+  .finale-panel,
+  .finale-hero {
+    animation: none !important;
+  }
+}
