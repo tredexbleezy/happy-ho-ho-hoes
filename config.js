@@ -106,7 +106,7 @@ finalCelebration: {
   fallbackGraphic: '🎅🎀🎁',
 
   // Christmas music
-  music: '',
+  music: 'assets/wannarock.mp3',
 
   volume: 0.4,
 
