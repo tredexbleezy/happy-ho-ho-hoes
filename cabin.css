@@ -906,3 +906,131 @@
   }
 }
 
+/* ========================================
+   COMPACT RPG CHARACTER DIALOGUE
+   ======================================== */
+
+.cabin-character-card {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  width: min(560px, 94%);
+  display: grid;
+  grid-template-columns: 25% minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  background: #302638;
+  border: 3px solid #bd8b99;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #0006;
+  z-index: 45;
+  text-align: left;
+}
+
+.cabin-character-card[hidden] {
+  display: none !important;
+}
+
+.cabin-character-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cabin-character-name {
+  color: #f5d5cb;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cabin-character-gift {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff0dc;
+  border-radius: 7px;
+  padding: 5px;
+}
+
+.cabin-character-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cabin-character-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cabin-character-speaker {
+  color: #eac9a7;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.cabin-character-close {
+  background: transparent;
+  border: 0;
+  color: #f5d5cb;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.cabin-character-line {
+  flex: 1;
+  min-height: 55px;
+  background: #fff0dc;
+  color: #624452;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cabin-character-talk {
+  background: #d9b1b9;
+  color: #513b4c;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cabin-character-talk:hover {
+  background: #f0cbd0;
+}
+
+@media (max-width: 600px) {
+
+  .cabin-character-card {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .cabin-character-name {
+    font-size: 13px;
+  }
+
+  .cabin-character-line {
+    font-size: 11px;
+    padding: 8px;
+    min-height: 40px;
+  }
+
+  .cabin-character-talk {
+    font-size: 11px;
+  }
+}
+
