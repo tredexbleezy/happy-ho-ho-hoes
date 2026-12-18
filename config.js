@@ -91,6 +91,183 @@ const CONFIG = {
     border: ''
   },
 
+// ========================================
+// WAITING UNTIL CHRISTMAS
+// CABIN CUSTOMIZATION
+// ========================================
+
+cabin: {
+
+  enabled: true,
+
+  // Allow cabin access before group completion.
+  // Set to false after testing.
+  previewMode: true,
+
+  showLockedEntrance: true,
+
+  // Show clickable areas for positioning.
+  debugHotspots: false,
+
+  // ========================================
+  // GRAPHICS AND ASSETS
+  // ========================================
+
+  entranceGraphic: 'assets/waitingcabin.png',
+
+  interiorGraphic: 'assets/christmascabin.png',
+
+  sleighGraphic: 'assets/glasssanta.png',
+
+  fireplaceAudio: 'assets/fireplace.mp3',
+
+  // Entrance button position
+  entranceX: 48,
+  entranceY: 73,
+
+  // Santa lap duration in seconds
+  sleighSpeed: 35,
+
+  snowfall: true,
+
+  // ========================================
+  // ROOF MESSAGES
+  // ========================================
+
+  title: 'All the Hoes are Happy!',
+
+  message: "Thank you for making each other's Christmas a little more magical. Our work here is done. Santa will take it from here.",
+
+  statusText: 'Gifts awaiting delivery',
+
+  // ========================================
+  // HO HO HO RECORD CLUB
+  // ========================================
+
+  autoplay: true,
+
+  volume: 0.35,
+
+  loopPlaylist: true,
+
+  playlist: [
+
+    {
+      title: 'Cozy Christmas Jazz',
+      file: ''
+    },
+
+    {
+      title: 'Friend Group Anthem',
+      file: ''
+    },
+
+    {
+      title: 'Christmas Lo-fi',
+      file: ''
+    }
+
+  ],
+
+  // ========================================
+  // SECRET PIRATE TOKEN
+  // ========================================
+
+  pirateReward: {
+
+    enabled: true,
+
+    notificationVideo: 'assets/pirate-notification.webm',
+
+    tokenGraphic: 'assets/piratetoken.png',
+
+    // Video size and position
+    videoWidth: 80,
+    videoX: 50,
+    videoY: 45,
+
+    // Original video audio volume
+    videoVolume: 0.8,
+
+    // Remove remaining green background
+    chromaKey: true,
+    greenThreshold: 35,
+
+    // Replace Christmas tree star
+    replaceTreeStar: true,
+
+    rememberDiscovery: true,
+
+    // Token position and size
+    topperX: 54.5,
+    topperY: 5,
+    topperSize: 6
+
+  },
+
+  // ========================================
+  // MARIA'S TAROT FORTUNES
+  // ========================================
+
+  fortunes: [
+
+    'The cards foresee a financially irresponsible January.',
+
+    'A mysterious package approaches.',
+
+    'Someone will purchase another blind box.',
+
+    'The Nugget of Swords warns against stealing fries.',
+
+    'Your next great fortune is free shipping.',
+
+    'The cards say you need to log off.'
+
+  ],
+
+  // ========================================
+  // LIVY'S BLIND BOX COLLECTION
+  // ========================================
+
+  collectibles: [
+
+    'A tiny strawberry bunny!',
+
+    'A sleepy little ghost!',
+
+    'A miniature Christmas tree!',
+
+    'A rare golden pudding!',
+
+    'A duplicate. Emotional damage.',
+
+    'SECRET EDITION UNLOCKED!'
+
+  ],
+
+  // ========================================
+  // OPTIONAL CUSTOM DIALOGUE
+  // ========================================
+
+  dialogue: {
+
+    // Leave empty to use our built-in
+    // inside jokes and conversations.
+
+  },
+
+  // ========================================
+  // OPTIONAL HOTSPOT POSITION OVERRIDES
+  // ========================================
+
+  hotspots: {
+
+    // Leave empty for the default positions.
+
+  }
+
+},
+
 // ======================================
 // GRAND FINALE CELEBRATION
 // ======================================
