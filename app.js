@@ -365,6 +365,9 @@ function renderDashboard() {
   );
 
   renderGifts();
+   if (typeof ChristmasCabin !== 'undefined') {
+    ChristmasCabin.update(dashboard);
+  } 
 }
 
 // ========================================
