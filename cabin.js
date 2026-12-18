@@ -524,7 +524,7 @@ const ChristmasCabin = (() => {
     if (!world) return;
 
     clearTimeout(dialogueTimer);
-
+ closeCharacterCard();
     if (rewardActive) finishReward(false);
 
     if (music) music.pause();
@@ -726,30 +726,27 @@ const ChristmasCabin = (() => {
       button.style.width = spot.w + '%';
       button.style.height = spot.h + '%';
 
-      if (spot.id) {
+     
 
-        button.addEventListener('mouseenter', () => {
-          showGift(spot);
-        });
+button.addEventListener('click', () => {
 
-        button.addEventListener('mouseleave', hideGift);
+  hideGift();
 
-        button.addEventListener('focus', () => {
-          showGift(spot);
-        });
+  if (rewardActive) return;
 
-        button.addEventListener('blur', hideGift);
-      }
+  if (spot.id) {
 
-      button.addEventListener('click', () => {
+    openCharacterCard(spot, button);
 
-        hideGift();
+  } else {
 
-        if (!rewardActive) {
-          interact(spot.key, button);
-        }
+    closeCharacterCard();
 
-      });
+    interact(spot.key, button);
+
+  }
+
+});
 
       scene.appendChild(button);
 
@@ -820,7 +817,9 @@ const ChristmasCabin = (() => {
     if (!world) return;
 
     clearTimeout(dialogueTimer);
-
+  if (updateCharacterDialogue(speaker, line)) {
+    return;
+  }
     $('speaker').textContent = speaker;
     $('line').textContent = line;
 
@@ -2026,6 +2025,203 @@ const ChristmasCabin = (() => {
       ['Lilli', 'Anyway... nuggets?']
     ]);
   }
+
+/* ========================================
+   RPG CHARACTER CARD
+   ======================================== */
+
+let activeCharacter = null;
+
+function openCharacterCard(spot, target) {
+
+  closeCharacterCard();
+
+  clearTimeout(dialogueTimer);
+
+  dialogueQueue = [];
+
+  $('dialogue').hidden = true;
+
+  const gift = gifts.find(
+    item => Number(item.id) === Number(spot.id)
+  );
+
+  const image = asset(gift?.image);
+
+  const greetings = {
+
+    gen: 'Oh my lanta! Hi!',
+
+    alli: 'Just trying to win a game over here...',
+
+    don: 'Welcome to the chaos. ☕',
+
+    lilli: 'Nuggets. Fries. Peace.',
+
+    maria: 'Shall we consult the cards?',
+
+    livy: 'Just one more blind box...'
+
+  };
+
+  const options = {
+
+    gen: "How's the game going?",
+
+    alli: "How's the game going?",
+
+    don: "What's happening?",
+
+    lilli: 'Can I have a nugget?',
+
+    maria: 'Read my fortune',
+
+    livy: 'Open a blind box'
+
+  };
+
+  const card = document.createElement('div');
+
+  card.id = 'cabin-character-card';
+
+  card.className = 'cabin-character-card';
+
+  card.innerHTML = `
+
+    <div class="cabin-character-left">
+
+      <div class="cabin-character-name">
+        ${escape(gift?.name || spot.label)}
+      </div>
+
+      ${image
+        ? `<img class="cabin-character-gift"
+                src="${escape(image)}"
+                alt="Christmas gift">`
+        : `<div class="cabin-character-gift"
+                style="display:grid;
+                       place-items:center;
+                       font-size:32px">
+             🎁
+           </div>`
+      }
+
+    </div>
+
+    <div class="cabin-character-right">
+
+      <div class="cabin-character-header">
+
+        <div class="cabin-character-speaker"
+             id="cabin-card-speaker">
+          ${escape(spot.label)}
+        </div>
+
+        <button class="cabin-character-close"
+                id="cabin-card-close"
+                aria-label="Close">
+          ×
+        </button>
+
+      </div>
+
+      <div class="cabin-character-line"
+           id="cabin-card-line"
+           aria-live="polite">
+        ${escape(greetings[spot.key] || 'Merry Christmas!')}
+      </div>
+
+      <button class="cabin-character-talk"
+              id="cabin-card-talk">
+        ${escape(options[spot.key] || 'Talk')}
+      </button>
+
+    </div>
+
+  `;
+
+  scene.appendChild(card);
+
+  activeCharacter = {
+
+    spot,
+
+    target,
+
+    option: options[spot.key] || 'Talk'
+
+  };
+
+  $('card-close').onclick = closeCharacterCard;
+
+  $('card-talk').onclick = () => {
+
+    if (dialogueQueue.length) {
+
+      advanceDialogue();
+
+    } else {
+
+      interact(spot.key, target);
+
+    }
+
+  };
+
+  const photo = card.querySelector('img');
+
+  if (photo) {
+
+    photo.onerror = () => {
+
+      const fallback = document.createElement('div');
+
+      fallback.className = 'cabin-character-gift';
+
+      fallback.style.display = 'grid';
+
+      fallback.style.placeItems = 'center';
+
+      fallback.textContent = '🎁';
+
+      photo.replaceWith(fallback);
+
+    };
+
+  }
+}
+
+function closeCharacterCard() {
+
+  $('character-card')?.remove();
+
+  activeCharacter = null;
+
+  dialogueQueue = [];
+
+}
+
+function updateCharacterDialogue(speaker, line) {
+
+  if (!activeCharacter ||
+      !$('character-card')) {
+
+    return false;
+
+  }
+
+  $('card-speaker').textContent = speaker;
+
+  $('card-line').textContent = line;
+
+  $('card-talk').textContent =
+    dialogueQueue.length
+      ? 'Continue ▸'
+      : activeCharacter.option;
+
+  return true;
+
+}
 
   /* ========================================
      PUBLIC CABIN FUNCTIONS
