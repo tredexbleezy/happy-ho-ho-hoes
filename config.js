@@ -117,7 +117,7 @@ cabin: {
 
   interiorGraphic: 'assets/christmascabin.png',
 
-  sleighGraphic: 'assets/glasssanta.png',
+  sleighGraphic: 'assets/santasleigh.png',
 
   fireplaceAudio: 'assets/fireplace.mp3',
 
