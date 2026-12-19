@@ -249,12 +249,115 @@ cabin: {
   // OPTIONAL CUSTOM DIALOGUE
   // ========================================
 
-  dialogue: {
+  
+dialogue: {
 
-    // Leave empty to use our built-in
-    // inside jokes and conversations.
+  // ========================================
+  // GEN — HELLO KITTY
+  // ========================================
 
-  },
+  gen: [
+
+    [
+      ['Gen', 'What are you silly billies up to?']
+    ],
+
+    [
+      ['Gen', "I have absolutely no idea what's happening on my screen."],
+      ['Alli', 'I think the game is having a moment.'],
+      ['Gen', 'Christmas smishmas.']
+    ],
+
+    [
+      ['Gen', 'Maple is literally the most innocent creature in this room.'],
+      ['Maple', '*Suspiciously chewing something.*'],
+      ['Gen', 'Wait... is that a nugget?'],
+      ['Lilli', 'ALPHA WILL REMEMBER THIS.']
+    ],
+
+    [
+      ['Gen', 'What if we just pretend we won?'],
+      ['Alli', 'Works for me.']
+    ],
+
+    [
+      ['Gen', 'Oh my lanta, we actually won!'],
+      ['Alli', 'NEVER DOUBTED US.']
+    ],
+
+    [
+      ['Gen', "Look at us being festive and responsible. Who would've thought?"]
+    ],
+
+    [
+      ['Gen', 'Maria, can your cards tell us if we win the next game?'],
+      ['Maria', 'The future is uncertain.'],
+      ['Gen', 'Well, that was helpful.']
+    ],
+
+    [
+      ['Gen', 'Look at us, a bunch of silly billies spending Christmas together.'],
+      ['Alli', 'Bestie, this is actually so cute.'],
+      ['Don', 'It took approximately 47 GitHub commits to get here.']
+    ]
+
+  ],
+
+  // ========================================
+  // ALLI — KUROMI
+  // ========================================
+
+  alli: [
+
+    [
+      ['Alli', "That wasn't bad. That was ASS."],
+      ['Gen', 'This game is ridiculous.'],
+      ['Alli', 'Queue us up again.']
+    ],
+
+    [
+      ['Alli', "Bestie, this game's matchmaking is criminal."]
+    ],
+
+    [
+      ['Alli', "Matcha, please. I'm in a ranked game."],
+      ['Matcha', '*Sits directly on the Switch.*'],
+      ['Alli', 'Well. There goes that.']
+    ],
+
+    [
+      ['Alli', 'One more game. For real this time.'],
+      ['Gen', 'You said that three games ago.'],
+      ['Alli', 'Okay, but THIS time.']
+    ],
+
+    [
+      ['Alli', 'BESTIE, WE WON!'],
+      ['Gen', 'CHRISTMAS MIRACLE!'],
+      ['Alli', 'Never doubted us.']
+    ],
+
+    [
+      ['Alli', 'Bestie, look at Matcha.'],
+      ['Matcha', '*Existing peacefully.*'],
+      ['Alli', 'No thoughts. Just vibes.']
+    ],
+
+    [
+      ['Alli', 'Livy, how many blind boxes have you opened?'],
+      ['Livy', 'Not enough.'],
+      ['Alli', 'Understandable.']
+    ],
+
+    [
+      ['Alli', 'Honestly, this cabin is a vibe.'],
+      ['Alli', 'Merry Christmas, besties. ♡']
+    ]
+
+  ]
+
+},
+
 
   // ========================================
   // OPTIONAL HOTSPOT POSITION OVERRIDES
