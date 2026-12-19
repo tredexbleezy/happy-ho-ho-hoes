@@ -161,6 +161,10 @@ cabin: {
       file: 'assets/Ready Up.mp3'
     },
     {
+      title: 'Christmas Classic',
+      file: 'assets/Christmas Classic.mp3'
+    },
+    {
       title: 'Holiday Plans',
       file: 'assets/Holiday Plans.mp3'
     },
