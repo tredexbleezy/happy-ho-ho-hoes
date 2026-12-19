@@ -136,7 +136,7 @@ cabin: {
 
   title: 'All the Hoes are Happy!',
 
-  message: "Thank you for making each other's Christmas a little more magical. Our work here is done. Santa will take it from here.",
+  message: "Thanks to you guys we can feel the Christmas spirit, even online. Sit back, relax, and enjoy some wine. Santa will hopefully deliver on time!",
 
   statusText: 'Gifts awaiting delivery',
 
