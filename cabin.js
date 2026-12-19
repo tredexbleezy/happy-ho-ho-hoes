@@ -1173,9 +1173,20 @@ updateFoodVisual();
 
       case 'record':
 
-        toggleMusicPanel();
+  toggleMusicPanel();
 
-        break;
+  if (
+    nextCount('recordStarted') === 0 &&
+    music &&
+    music.paused &&
+    tracks().length
+  ) {
+
+    togglePlayback();
+
+  }
+
+  break;
 
       case 'globe':
 
