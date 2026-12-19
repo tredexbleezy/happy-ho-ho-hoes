@@ -308,7 +308,7 @@ dialogue: {
     [
       ['Gen', 'Look at us, a bunch of silly billies spending Christmas together.'],
       ['Alli', 'Bestie, this is actually so cute.'],
-      ['Don', 'It took approximately 47 GitHub commits to get here.']
+      ['Don', 'ChatGPT thinks we are in a commited relationship now. Liyah... help.']
     ]
 
   ],
