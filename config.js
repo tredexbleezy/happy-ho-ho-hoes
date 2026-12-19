@@ -102,7 +102,7 @@ cabin: {
 
   // Allow cabin access before group completion.
   // Set to false after testing.
-  previewMode: true,
+  previewMode: false,
 
   showLockedEntrance: true,
 
