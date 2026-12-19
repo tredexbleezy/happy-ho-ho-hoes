@@ -1036,6 +1036,24 @@ button.addEventListener('click', () => {
 
       case 'lilli':
 
+if (foodRemaining === 0) {
+
+  foodRemaining = 4;
+
+  updateFoodVisual();
+
+  sequence([
+    ['Lilli', 'Fine. I ordered more nuggets.'],
+    ['Lilli', 'THESE ARE MINE.'],
+    ['Maple', '*Approaches suspiciously.*']
+  ]);
+
+  burst(target, '🍟', 12);
+
+  break;
+
+}
+
         say('Lilli', foodRemaining === 0
           ? 'ALPHA IS NOT HAPPY.'
           : random([
@@ -1082,7 +1100,7 @@ button.addEventListener('click', () => {
       case 'food':
 
         if (foodRemaining > 0) foodRemaining--;
-
+updateFoodVisual();
         if (foodRemaining === 0) {
 
           sequence([
@@ -1115,7 +1133,7 @@ button.addEventListener('click', () => {
         if (n % 3 === 2 && foodRemaining > 0) {
 
           foodRemaining--;
-
+  updateFoodVisual();
           sequence([
             ['Maple', '*Steals a nugget.*'],
             ['Gen', 'Oh my lanta, MAPLE.'],
@@ -2220,6 +2238,46 @@ function updateCharacterDialogue(speaker, line) {
       : activeCharacter.option;
 
   return true;
+
+}
+
+/* ========================================
+   VISUAL SNACK SUPPLY
+   ======================================== */
+
+function updateFoodVisual() {
+
+  if (!scene) return;
+
+  let overlay = $('food-overlay');
+
+  if (!overlay) {
+
+    overlay = document.createElement('img');
+
+    overlay.id = 'cabin-food-overlay';
+
+    overlay.className = 'cabin-food-overlay';
+
+    overlay.alt = '';
+
+    scene.appendChild(overlay);
+
+  }
+
+  if (foodRemaining >= 4) {
+
+    overlay.hidden = true;
+
+    return;
+
+  }
+
+  overlay.src = asset(
+    'assets/snacks-' + foodRemaining + '.png'
+  );
+
+  overlay.hidden = false;
 
 }
 
