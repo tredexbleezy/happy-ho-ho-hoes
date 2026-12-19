@@ -1034,3 +1034,22 @@
   }
 }
 
+/* ========================================
+   DISAPPEARING NUGGETS
+   ======================================== */
+
+.cabin-food-overlay {
+  position: absolute;
+  left: 34.4105%;
+  top: 62.6993%;
+  width: 21.544%;
+  height: auto;
+  pointer-events: none;
+  image-rendering: pixelated;
+  z-index: 3;
+}
+
+.cabin-food-overlay[hidden] {
+  display: none !important;
+}
+
