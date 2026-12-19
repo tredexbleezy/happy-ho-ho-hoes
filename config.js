@@ -144,7 +144,7 @@ cabin: {
   // HO HO HO RECORD CLUB
   // ========================================
 
-  autoplay: true,
+  autoplay: false,
 
   volume: 0.35,
 
@@ -154,17 +154,23 @@ cabin: {
 
     {
       title: 'Cozy Christmas Jazz',
-      file: ''
+      file: 'assets/Anotha One.mp3'
     },
-
+{
+      title: 'Wrap it Up',
+      file: 'assets/Ready Up.mp3'
+    },
     {
-      title: 'Friend Group Anthem',
-      file: ''
+      title: 'Holiday Plans',
+      file: 'assets/Holiday Plans.mp3'
     },
-
+{
+      title: 'Tropical Christmas',
+      file: 'assets/Tropical Christmas.mp3'
+    },
     {
       title: 'Christmas Lo-fi',
-      file: ''
+      file: 'assets/Not my City.mp3'
     }
 
   ],
